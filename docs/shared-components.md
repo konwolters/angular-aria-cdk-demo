@@ -649,8 +649,9 @@ Die Demo platziert den Outlet auf der Komponentenseite; für anwendungsweite Mel
 
 Import: `shared/diff-view/diff-view.ts`. Erforderliches `entries` ist eine Liste von
 `{ key, label, before: string | null, after: string | null, changed?: boolean }`.
-`null` bedeutet nicht vorhanden, `''` bedeutet vorhandener leerer Wert. Status: Neu, Entfernt,
-Geändert oder Unverändert. `changed` kann den Vergleich überschreiben. Optionale Inputs:
+Die Tabelle zeigt Feld, aktuellen und beantragten Stand. Neue und geänderte Werte im
+beantragten Stand sind fett. `null` erscheint als „—“, `''` bleibt leer.
+`changed` kann den automatischen Vergleich überschreiben. Optionale Inputs:
 `caption`, `beforeLabel` (Aktueller Stand), `afterLabel` (Beantragter Stand).
 Fachliche Formatierung und das Berechnen der Vergleichseinträge übernimmt die Anwendung.
 

@@ -17,9 +17,7 @@ export class DiffViewComponent {
   readonly caption = input('Wertvergleich');
   readonly beforeLabel = input('Aktueller Stand');
   readonly afterLabel = input('Beantragter Stand');
-  protected status(entry: DiffEntry): string {
-    // Eine explizite Änderungsmarkierung hat Vorrang vor dem Vergleich der beiden Werte.
-    if (!(entry.changed ?? entry.before !== entry.after)) return 'Unverändert';
-    return entry.before === null ? 'Neu' : entry.after === null ? 'Entfernt' : 'Geändert';
+  protected isChanged(entry: DiffEntry): boolean {
+    return entry.changed ?? entry.before !== entry.after;
   }
 }
