@@ -10,7 +10,6 @@
         <th scope="col" class="px-4 py-3 font-medium">Feld</th>
         <th scope="col" class="px-4 py-3 font-medium">{{ beforeLabel() }}</th>
         <th scope="col" class="px-4 py-3 font-medium">{{ afterLabel() }}</th>
-        <th scope="col" class="px-4 py-3 font-medium">Änderung</th>
       </tr>
     </thead>
     <tbody class="divide-y divide-border">
@@ -18,17 +17,16 @@
         <tr>
           <th scope="row" class="p-4 font-medium">{{ entry.label }}</th>
           <td class="p-4 text-content-muted">{{ entry.before ?? '—' }}</td>
-          <td class="p-4 text-content-secondary">{{ entry.after ?? '—' }}</td>
-          <td class="p-4">
-            <span
-              class="inline-flex whitespace-nowrap rounded-control bg-canvas px-2 py-1 text-xs font-medium"
-              >{{ status(entry) }}</span
-            >
+          <td
+            class="p-4 text-content-secondary"
+            [class.font-bold]="entry.after !== null && isChanged(entry)"
+          >
+            {{ entry.after ?? '—' }}
           </td>
         </tr>
       } @empty {
         <tr>
-          <td colspan="4" class="px-4 py-8 text-center text-content-muted">
+          <td colspan="3" class="px-4 py-8 text-center text-content-muted">
             Keine Vergleichswerte vorhanden.
           </td>
         </tr>
