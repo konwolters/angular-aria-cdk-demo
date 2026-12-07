@@ -694,8 +694,8 @@ protected resetCombinedFilters(): void {
       ),
       sample(
         'close',
-        'Schließverhalten konfigurieren',
-        '<button appButton type="button" (click)="closeDrawerOpen.set(true)">Drawer öffnen</button>\n<app-side-drawer [(open)]="closeDrawerOpen" title="Hinweis" [closeOnEscape]="false" [closeOnBackdrop]="false">Schließen über die Aktion im Drawer.</app-side-drawer>',
+        'Nur über das X schließen',
+        '<button appButton type="button" (click)="closeDrawerOpen.set(true)">Drawer öffnen</button>\n<app-side-drawer [(open)]="closeDrawerOpen" title="Hinweis" [closeOnEscape]="false" [closeOnBackdrop]="false">\n  <p>Drücke Escape oder klicke auf den abgedunkelten Hintergrund: Der Drawer bleibt offen. Klicke zum Schließen auf das X oben rechts.</p>\n</app-side-drawer>',
         "import { signal } from '@angular/core';\n\ncloseDrawerOpen = signal(false);\n// Escape und Backdrop lassen sich unabhängig konfigurieren.",
       ),
     ],
@@ -713,8 +713,8 @@ protected resetCombinedFilters(): void {
       sample(
         'form',
         'Dialog mit Aktionen',
-        '<button appButton type="button" (click)="formModalOpen.set(true)">Dialog öffnen</button>\n<app-modal [(open)]="formModalOpen" title="Bearbeiten">\n  <app-text-field label="Name" />\n  <div dialog-footer class="mt-5 flex justify-end">\n    <button appButton type="button" (click)="formModalOpen.set(false)">Übernehmen</button>\n  </div>\n</app-modal>',
-        "import { signal } from '@angular/core';\n\nformModalOpen = signal(false);\n// dialog-footer platziert die Aktionen im Dialogfuß.",
+        '<button appButton type="button" (click)="actionModalOpen.set(true)">Dialog öffnen</button>\n<app-modal [(open)]="actionModalOpen" title="Aktion bestätigen">\n  <p>Möchtest du fortfahren?</p>\n  <div dialog-footer class="mt-5 flex justify-end gap-2">\n    <button appButton type="button" variant="secondary" (click)="actionModalOpen.set(false)">Abbrechen</button>\n    <button appButton type="button" (click)="actionModalOpen.set(false)">Bestätigen</button>\n  </div>\n</app-modal>',
+        "import { signal } from '@angular/core';\n\nactionModalOpen = signal(false);\n// dialog-footer platziert die Aktionen im Dialogfuß.",
       ),
       sample(
         'close',
@@ -899,7 +899,7 @@ export class ComponentExamplePage {
   protected readonly formDrawerOpen = signal(false);
   protected readonly closeDrawerOpen = signal(false);
   protected readonly basicModalOpen = signal(false);
-  protected readonly formModalOpen = signal(false);
+  protected readonly actionModalOpen = signal(false);
   protected readonly closeModalOpen = signal(false);
   protected readonly activeTab = signal('general');
   protected readonly disabledExampleTab = signal('general');
