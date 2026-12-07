@@ -575,8 +575,12 @@
                           title="Hinweis"
                           [closeOnEscape]="false"
                           [closeOnBackdrop]="false"
-                          >Schließen über die Aktion im Drawer.</app-side-drawer
                         >
+                          <p>
+                            Drücke Escape oder klicke auf den abgedunkelten Hintergrund: Der Drawer
+                            bleibt offen. Klicke zum Schließen auf das X oben rechts.
+                          </p>
+                        </app-side-drawer>
                       }
                     }
                   }
@@ -591,14 +595,22 @@
                         >
                       }
                       @case ('form') {
-                        <button appButton type="button" (click)="formModalOpen.set(true)">
+                        <button appButton type="button" (click)="actionModalOpen.set(true)">
                           Dialog öffnen
                         </button>
-                        <app-modal [(open)]="formModalOpen" title="Bearbeiten">
-                          <app-text-field label="Name" />
-                          <div dialog-footer class="mt-5 flex justify-end">
-                            <button appButton type="button" (click)="formModalOpen.set(false)">
-                              Übernehmen
+                        <app-modal [(open)]="actionModalOpen" title="Aktion bestätigen">
+                          <p>Möchtest du fortfahren?</p>
+                          <div dialog-footer class="mt-5 flex justify-end gap-2">
+                            <button
+                              appButton
+                              type="button"
+                              variant="secondary"
+                              (click)="actionModalOpen.set(false)"
+                            >
+                              Abbrechen
+                            </button>
+                            <button appButton type="button" (click)="actionModalOpen.set(false)">
+                              Bestätigen
                             </button>
                           </div>
                         </app-modal>
