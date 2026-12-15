@@ -1,12 +1,13 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { ButtonComponent } from './shared/button/button';
 import { IconComponent } from './shared/icon/icon';
 
 @Component({
   selector: 'app-root',
-  imports: [IconComponent, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [ButtonComponent, IconComponent, RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './app.html',
 })
 export class App {
@@ -20,6 +21,7 @@ export class App {
     { initialValue: this.router.url },
   );
   protected readonly isGui = computed(() => /^\/gui(?:\/|$)/.test(this.url().split(/[?#]/)[0]));
+  protected readonly sidenavExpanded = signal(true);
   protected readonly componentLinks = [
     { slug: 'button', name: 'Button' },
     { slug: 'text-field', name: 'TextField' },
