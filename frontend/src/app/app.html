@@ -2,20 +2,35 @@
   <router-outlet />
 } @else {
   <div>
-    <aside class="fixed inset-y-0 left-0 w-64 border-r border-border bg-surface p-6">
-      <a routerLink="/showcase" class="flex items-center gap-3">
+    <aside
+      class="fixed inset-y-0 left-0 flex flex-col border-r border-border bg-surface py-6"
+      [class]="sidenavExpanded() ? 'w-64 px-6' : 'w-16 px-3'"
+    >
+      <a
+        routerLink="/showcase"
+        aria-label="Angular Aria CDK"
+        class="flex shrink-0 items-center gap-3"
+      >
         <span
-          class="grid h-10 w-10 place-items-center rounded-card bg-brand font-bold text-on-brand"
+          class="grid h-10 w-10 shrink-0 place-items-center rounded-card bg-brand font-bold text-on-brand"
+          aria-hidden="true"
         >
           A
         </span>
-        <span>
-          <span class="block font-semibold">Angular Aria CDK</span>
-          <span class="block text-xs text-content-muted">Component demo</span>
-        </span>
+        @if (sidenavExpanded()) {
+          <span>
+            <span class="block font-semibold">Angular Aria CDK</span>
+            <span class="block text-xs text-content-muted">Component demo</span>
+          </span>
+        }
       </a>
 
-      <nav aria-label="Hauptnavigation" class="mt-10 space-y-6 overflow-y-auto pb-24">
+      <nav
+        id="showcase-navigation"
+        aria-label="Hauptnavigation"
+        class="mt-10 min-h-0 flex-1 space-y-6 overflow-y-auto"
+        [hidden]="!sidenavExpanded()"
+      >
         <section aria-labelledby="showcase-nav-label">
           <p
             id="showcase-nav-label"
@@ -60,15 +75,36 @@
         </section>
       </nav>
 
-      <div class="absolute bottom-6 left-6 right-6 rounded-card bg-canvas p-4">
-        <div class="text-sm font-medium">UI primitives</div>
-        <p class="mt-1 text-xs leading-5 text-content-muted">
-          Angular + Tailwind. Keine Komponentenbibliothek.
-        </p>
+      <div class="mt-auto flex shrink-0 flex-col items-end gap-2 pt-3">
+        @if (sidenavExpanded()) {
+          <div class="w-full rounded-card bg-canvas p-4">
+            <div class="text-sm font-medium">UI primitives</div>
+            <p class="mt-1 text-xs leading-5 text-content-muted">
+              Angular + Tailwind. Keine Komponentenbibliothek.
+            </p>
+          </div>
+        }
+        <button
+          appButton
+          type="button"
+          variant="ghost"
+          class="h-10 w-10"
+          [icon]="sidenavExpanded() ? 'chevrons-left' : 'chevrons-right'"
+          aria-controls="showcase-navigation"
+          [attr.aria-expanded]="sidenavExpanded()"
+          [attr.aria-label]="
+            sidenavExpanded() ? 'Seitenleiste einklappen' : 'Seitenleiste ausklappen'
+          "
+          [title]="sidenavExpanded() ? 'Seitenleiste einklappen' : 'Seitenleiste ausklappen'"
+          (click)="sidenavExpanded.set(!sidenavExpanded())"
+        ></button>
       </div>
     </aside>
 
-    <main class="ml-64 min-h-screen bg-surface px-4 py-8 sm:px-6 lg:px-10">
+    <main
+      class="min-h-screen bg-surface px-4 py-8 sm:px-6 lg:px-10"
+      [class]="sidenavExpanded() ? 'ml-64' : 'ml-16'"
+    >
       <router-outlet />
     </main>
   </div>
